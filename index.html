@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #50e3c2;
+            --background-color: #f0f2f5;
+            --form-background: #ffffff;
+            --text-color: #333;
+            --input-border-color: #d9d9d9;
+            --input-focus-border: #4a90e2;
+            --error-color: #ff4d4f;
+            --success-color: #52c41a;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+            padding: 1rem;
+        }
+
+        .login-container {
+            background-color: var(--form-background);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        .login-container h1 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--input-border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--input-focus-border);
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(25%);
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+        }
+        
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none; /* Hidden by default */
+        }
+        
+        input.invalid {
+            border-color: var(--error-color);
+        }
+        
+        input.invalid:focus {
+             box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            margin-right: 0.5rem;
+        }
+
+        .forgot-password a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease, background-size 0.4s ease;
+            background-size: 100% 100%;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+            background-size: 150% 150%;
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 2rem;
+            }
+
+            .login-container h1 {
+                font-size: 1.8rem;
+            }
+            
+            .options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .forgot-password {
+                margin-top: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <form id="loginForm" novalidate>
+            <h1>Login</h1>
+            
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+                <span class="error-message" id="email-error">Please enter a valid email address.</span>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <button type="button" id="password-toggle" class="password-toggle" aria-label="Show password">
+                    <!-- SVG icon for visibility will be injected by JS -->
+                </button>
+                <span class="error-message" id="password-error">Password cannot be empty.</span>
+            </div>
+            
+            <div class="options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember">
+                    Remember Me
+                </label>
+                <div class="forgot-password">
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </div>
+            
+            <button type="submit" class="login-button">Login</button>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const emailError = document.getElementById('email-error');
+            const passwordError = document.getElementById('password-error');
+            const passwordToggle = document.getElementById('password-toggle');
+
+            const eyeIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>`;
+            const eyeOffIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.44-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>`;
+
+            // Set initial icon
+            passwordToggle.innerHTML = eyeOffIcon;
+            passwordToggle.setAttribute('aria-label', 'Show password');
+            
+            // Password visibility toggle
+            passwordToggle.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                if (type === 'password') {
+                    this.innerHTML = eyeOffIcon;
+                    this.setAttribute('aria-label', 'Show password');
+                } else {
+                    this.innerHTML = eyeIcon;
+                    this.setAttribute('aria-label', 'Hide password');
+                }
+            });
+
+            // Form validation on submit
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                let isEmailValid = validateEmail();
+                let isPasswordValid = validatePassword();
+                
+                if (isEmailValid && isPasswordValid) {
+                    alert('Login successful!');
+                    // Here you would typically send the data to a server
+                    console.log('Form Submitted:', {
+                        email: emailInput.value,
+                        password: passwordInput.value,
+                        rememberMe: document.querySelector('[name="remember"]').checked
+                    });
+                }
+            });
+
+            // Real-time validation feedback
+            emailInput.addEventListener('input', validateEmail);
+            passwordInput.addEventListener('input', validatePassword);
+
+            function validateEmail() {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailInput.value || !emailRegex.test(emailInput.value)) {
+                    emailError.style.display = 'block';
+                    emailInput.classList.add('invalid');
+                    return false;
+                } else {
+                    emailError.style.display = 'none';
+                    emailInput.classList.remove('invalid');
+                    return true;
+                }
+            }
+            
+            function validatePassword() {
+                // Simple check for non-empty password
+                if (!passwordInput.value) {
+                    passwordError.style.display = 'block';
+                    passwordInput.classList.add('invalid');
+                    return false;
+                } else {
+                    passwordError.style.display = 'none';
+                    passwordInput.classList.remove('invalid');
+                    return true;
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
+```
